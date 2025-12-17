@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<head>
+    <Title>
+        Minesweeper
+    </Title>
+    <meta chartset="utf-8">
+</head>
+
+<body>
+    <p id="row_1"></p>
+    <p id="row_2"></p>
+    <p id="row_3"> </p>
+    <p id="row_4"></p>
+
+    <button type = "button" id="reset_board">
+        &#128515;
+    </button>
+
+    <p id="mine_locations"></p>
+    <script src="App.js">
+    </script>
+    <table id="myTable" border="1 solid black">
+    </table>
+    <script>
+        // Table - tr: row, td: rable element
+        table=document.getElementById("myTable");
+        const rows = 9;
+        const columns = 9;
+
+        // Create a row
+        for (i=0; i<rows; i++) {
+            const tr = document.createElement("tr")
+            
+            // Create a column
+            for (n=0; n<columns; n++){
+                const td = document.createElement("td")
+                const press = document.createElement("button")
+                press.textContent = "X";
+                
+                // Table Element ID Example: "0-1" (row-column)
+                td.id = String(i)+"-"+String(n)
+                // Button ID Example: "0-1-button"
+                press.id = String(i)+"-"+String(n)+"-button"
+
+                // Add button to table element
+                td.appendChild(press)
+
+                // Add element to the table row
+                tr.appendChild(td);
+            }
+            //tr.appendChild(td);
+        table.appendChild(tr);
+        }
+    </script>
+</body>
